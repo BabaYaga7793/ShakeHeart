@@ -5,7 +5,7 @@ import { NextResponse } from "next/server";
  * Service d'envoi : Resend (https://resend.com). À configurer dans les variables d'environnement :
  *   RESEND_API_KEY   clé API Resend
  *   QUOTE_FROM       expéditeur vérifié, ex. "SHAKE Heart <devis@shakeheart.fr>"
- *   QUOTE_TO         destinataire (par défaut contact@shakeheart.fr)
+ *   QUOTE_TO         destinataire (par défaut societeshakeheart@gmail.com)
  * Tant que la clé n'est pas renseignée, l'API répond 503 et le formulaire propose l'envoi via la messagerie du visiteur.
  */
 export const runtime = "nodejs";
@@ -35,7 +35,7 @@ export async function POST(req: Request) {
   if (!key) return NextResponse.json({ error: "not_configured" }, { status: 503 });
 
   const from = process.env.QUOTE_FROM ?? "SHAKE Heart <onboarding@resend.dev>";
-  const to = process.env.QUOTE_TO ?? "contact@shakeheart.fr";
+  const to = process.env.QUOTE_TO ?? "societeshakeheart@gmail.com";
   const rows = summary.map(([k, v]) => `<tr><td style="padding:6px 12px;color:#557;font-weight:600">${esc(k)}</td><td style="padding:6px 12px">${esc(v)}</td></tr>`).join("");
   const text = summary.map(([k, v]) => `${k} : ${v}`).join("\n");
 

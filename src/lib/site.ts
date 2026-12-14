@@ -10,7 +10,7 @@ export const site = {
   name: "SHAKE Heart",
   tagline: "La sécurité au cœur de chaque lieu.",
   since: 2019,
-  email: "contact@shakeheart.fr",
+  email: "societeshakeheart@gmail.com",
   url: "https://www.shakeheart.fr",
   /** Téléphone de l'entreprise, format international : "+33612345678" */
   phone: "",

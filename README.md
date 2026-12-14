@@ -26,7 +26,7 @@ npm run verifier   # liste ce qui manque encore
 | Ligne conseiller | `site.ts` → `advisor` | Numéro et horaires. Sans numéro, « Appeler un conseiller » ouvre la demande de rappel. |
 | Conditions générales de location | `/conditions-generales-de-location` + `site.ts` → `terms` | Rédigées (14 articles). Préavis, reconduction, délai de signalement réglables dans `terms`. **À faire relire par un avocat ou l'expert-comptable**, puis `terms.validated: true` (retire le bandeau « projet »). |
 | Formules de location | `src/lib/rental.ts` | Tarifs fixés. Confirmer la durée d'engagement (12 mois) et le contenu des formules, puis `validated: true`. Formation « sur devis » tant que `monthlyHT` vaut null. |
-| Envoi des formulaires | Variables Netlify | `RESEND_API_KEY`, `QUOTE_FROM` (adresse d'un domaine vérifié chez Resend), `QUOTE_TO` (défaut contact@shakeheart.fr), `ADVISOR_EMAIL` (facultatif). |
+| Envoi des formulaires | Variables Netlify | `RESEND_API_KEY`, `QUOTE_FROM` (adresse d'un domaine vérifié chez Resend), `QUOTE_TO` (défaut societeshakeheart@gmail.com), `ADVISOR_EMAIL` (facultatif). |
 | Paiement en ligne (facultatif) | `STRIPE_SECRET_KEY`, `SITE_URL` | Sinon la commande part par e-mail et SHAKE Heart envoie contrat et mandat SEPA. |
 | Réglementation | `src/lib/content.ts` | Vérifier la parution de l'arrêté sur le seuil des ERP de 5e catégorie. |
 
@@ -62,6 +62,6 @@ Pages juridiques incluses : `/mentions-legales`, `/conditions-generales-de-locat
    Netlify → Site configuration → Environment variables : `RESEND_API_KEY`, `QUOTE_FROM` (ex. `SHAKE Heart <devis@shakeheart.fr>`), `QUOTE_TO`, `SITE_URL` (`https://www.shakeheart.fr`), puis « Trigger deploy ».
 4. Netlify → Domain management → « Add a domain » → `shakeheart.fr` (www.shakeheart.fr en principal), suivre les instructions DNS chez le registraire. HTTPS est activé automatiquement.
 5. Google Search Console : ajouter le domaine, valider (enregistrement DNS TXT), soumettre `https://www.shakeheart.fr/sitemap.xml`.
-6. Tester : une demande de devis, une demande de rappel, une commande de location. Vérifier la réception sur contact@shakeheart.fr.
+6. Tester : une demande de devis, une demande de rappel, une commande de location. Vérifier la réception sur societeshakeheart@gmail.com.
 
 Le fichier `netlify.toml` fixe Node 20 : rien d'autre à régler.

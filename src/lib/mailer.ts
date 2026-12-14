@@ -3,7 +3,7 @@ export const esc = (s: unknown) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 export const mailConfigured = () => Boolean(process.env.RESEND_API_KEY);
-export const inbox = () => process.env.QUOTE_TO ?? "contact@shakeheart.fr";
+export const inbox = () => process.env.QUOTE_TO ?? "societeshakeheart@gmail.com";
 
 export async function sendMail(p: { to: string[]; subject: string; rows: [string, string][]; intro?: string; replyTo?: string }) {
   const key = process.env.RESEND_API_KEY;
