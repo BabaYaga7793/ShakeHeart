@@ -7,6 +7,10 @@
 # Il coupe meme les envois des le depart (sellbird sending pause).
 
 $ErrorActionPreference = "Stop"
+# Lance depuis le dossier du script (clic droit > Executer avec PowerShell)
+Set-Location -Path $PSScriptRoot
+function Fin($code) { Read-Host "`nAppuyez sur Entree pour fermer"; exit $code }
+trap { Write-Host "`nErreur : $_" -ForegroundColor Red; Fin 1 }
 # Version de Sellbird relue et verifiee (14/12/2026). Ne pas changer sans relecture.
 $VersionVerifiee = "b9787e43dd06f75fb000b42aab8cd611fd93abb4"
 
@@ -19,10 +23,10 @@ if (-not (Get-Command py -ErrorAction SilentlyContinue))  { $manque += "Python  
 if (-not (Get-Command claude -ErrorAction SilentlyContinue)) { $manque += "Claude Code -> https://code.claude.com (puis 'claude login')" }
 if ($manque.Count -gt 0) {
     Write-Host "Il manque :" -ForegroundColor Yellow; $manque | ForEach-Object { Write-Host "  $_" }
-    Write-Host "Installez-les, fermez/rouvrez PowerShell, puis relancez ce script."; exit 1
+    Write-Host "Installez-les, fermez/rouvrez PowerShell, puis relancez ce script."; Fin 1
 }
 $pyver = & py -3 -c "import sys; print('%d.%d' % sys.version_info[:2])"
-if ([version]$pyver -lt [version]"3.11") { Write-Host "Python $pyver trop ancien (3.11+ requis) : winget install Python.Python.3.13"; exit 1 }
+if ([version]$pyver -lt [version]"3.11") { Write-Host "Python $pyver trop ancien (3.11+ requis) : winget install Python.Python.3.13"; Fin 1 }
 Write-Host "OK : Git, Python $pyver et Claude Code sont presents."
 
 Etape 2 "Telechargement de Sellbird (version verifiee)"
@@ -57,3 +61,4 @@ Write-Host "`n=== Termine ===" -ForegroundColor Green
 Write-Host "Aucun e-mail envoye. Envois en pause. Autopilote desactive (require_approval: true)."
 Write-Host "Prochaine etape : ouvrez sellbird.local.yaml et relisez-le, puis lancez :"
 Write-Host "  .\.venv\Scripts\sellbird.exe dashboard"
+Fin 0
